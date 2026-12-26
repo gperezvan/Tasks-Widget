@@ -1,0 +1,11 @@
+<resources>
+    <string name="refresh">Actualizar</string>
+    <string name="intro">Pega la dirección de tu Apps Script. Solo se guarda en este móvil.</string>
+    <string name="save">Guardar y probar</string>
+    <string name="add">Añadir widget a la pantalla de inicio</string>
+    <string name="testing">Probando…</string>
+    <string name="works">Funciona. Ya puedes añadir el widget.</string>
+    <string name="bad_address">La dirección empieza por https://script.google.com/macros/s/ y acaba en /exec</string>
+    <string name="failed">El script no ha devuelto los recuentos. Revisa la dirección y la conexión.</string>
+    <string name="by_hand">Mantén pulsada la pantalla de inicio, toca Widgets y busca Tasks Productivity.</string>
+</resources>

@@ -18,6 +18,7 @@ Earlier versions used an hourly Google Sheets chart shown in KWGT, and before th
 ## Architecture
 
 - `widget/widget.js`: fetches the counts every 30 minutes (GET) and on the refresh button (POST), then draws the widget. `widget/widget.json` lists the hosts that it may reach. The live copy is a private artifact in Claude.
+- `android/`: a standalone app with the same widget, in plain Java with no libraries. `Painter` holds the design and draws through `Pen` (no Android in either, nor in `Week`); keep it in step with `widget/widget.js`. `TasksWidget` turns it into a picture per size, `LoadJob` fetches, `MainActivity` asks for the URL. GitHub Actions builds and tests it.
 - `src/WebApp.js`: `doGet` and `doPost` return `{values: [["Day","New","Done"], ["12-25","6","2"], ...]}`. The result is cached for 10 seconds. Keep this shape: the widget depends on it.
 - `src/Code.js`: Google Tasks access through the **Tasks advanced service**. For each list it runs two queries (due in range, completed in range) with `showHidden: true` so cleared completed tasks are included; `getStats` feeds them to Stats.
 - `src/Stats.js`: pure counting logic, shared by Apps Script (global scope) and Node (via the `typeof module` guard). Keep it free of `Utilities`/`Session`; the time zone conversion is passed in as `toLocalDate`.

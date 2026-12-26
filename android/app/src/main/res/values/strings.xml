@@ -1,0 +1,13 @@
+<resources>
+    <color name="icon_ground">#03642B</color>
+    <string name="app_name">Tasks Productivity</string>
+    <string name="refresh">Refresh</string>
+    <string name="intro">Paste the address of your Apps Script web app. It is kept only on this phone.</string>
+    <string name="save">Save and test</string>
+    <string name="add">Add widget to Home screen</string>
+    <string name="testing">Testing…</string>
+    <string name="works">It works. You can add the widget now.</string>
+    <string name="bad_address">The address starts with https://script.google.com/macros/s/ and ends with /exec</string>
+    <string name="failed">The script did not answer with the counts. Check the address and the connection.</string>
+    <string name="by_hand">Touch and hold the Home screen, tap Widgets and look for Tasks Productivity.</string>
+</resources>

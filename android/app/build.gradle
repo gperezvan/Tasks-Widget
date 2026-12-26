@@ -1,0 +1,38 @@
+plugins { id "com.android.application" version "8.7.3" }
+
+android {
+    namespace "io.github.gperezvan.taskswidget"
+    compileSdk 34
+    defaultConfig {
+        applicationId "io.github.gperezvan.taskswidget"
+        minSdk 31
+        targetSdk 34
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1") as int)
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+    signingConfigs {
+        // A public key, only so that a new version installs over the old one.
+        personal {
+            storeFile file("personal.p12")
+            storeType "pkcs12"
+            storePassword "android"
+            keyAlias "widget"
+            keyPassword "android"
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.personal }
+        release { signingConfig signingConfigs.personal }
+    }
+    testBuildType "release"
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    androidTestImplementation "androidx.test:runner:1.6.2"
+    androidTestImplementation "androidx.test.ext:junit:1.2.1"
+}

@@ -18,6 +18,7 @@ The widget asks for the numbers about every 30 minutes, and when you tap the ref
 |---|---|---|
 | `widget/` | The widget's code and settings | In the Claude app on the phone |
 | `src/` | The Apps Script project | On Google's servers |
+| `android/` | An app with the same widget, without Claude | On the phone |
 
 This repository is a copy: a change here updates neither the widget nor the script.
 
@@ -29,6 +30,18 @@ This repository is a copy: a change here updates neither the widget nor the scri
 4. Select **`doPost`**, click **Run**, and approve read-only access to Tasks.
 5. **Deploy → New deployment → Web app**: execute as **Me**, access **Anyone**. Copy the URL, which ends in `/exec`.
 6. In your own copy of `widget/widget.js`, replace `PASTE_YOUR_WEB_APP_URL_HERE` with that URL. **Don't commit it.** The widget is added to the phone from Claude.
+
+## The same widget without the Claude app
+
+`android/` is a small Android app (Android 12 or later) that draws the same widget and asks the same script. It depends on no other app.
+
+1. Open the latest **Android app** run under **Actions**, download `tasks-widget` and unzip it.
+2. Open the APK on the phone and allow installing from that source.
+3. Open **Tasks Productivity**, paste the web app URL, tap **Save and test**, then add the widget.
+
+The URL is kept only on the phone: it is neither in this repository nor in the APK.
+
+`personal.p12` is a public key that lets a new version install over the old one. Because anyone could sign with it, install only APKs built by this repository.
 
 ## Changing the script
 
